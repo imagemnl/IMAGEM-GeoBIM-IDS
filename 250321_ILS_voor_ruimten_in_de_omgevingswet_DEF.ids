@@ -1,0 +1,1109 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<!--Created with ids-editor.com-->
+<ids:ids xmlns:ids="http://standards.buildingsmart.org/IDS" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://standards.buildingsmart.org/IDS http://standards.buildingsmart.org/IDS/1.0/ids.xsd">
+  <ids:info>
+    <ids:title>ILS voor Ruimten in de Omgevingswet</ids:title>
+    <ids:copyright/>
+    <ids:version>1</ids:version>
+    <ids:description/>
+    <ids:author/>
+    <ids:date>2026-01-23</ids:date>
+    <ids:purpose/>
+  </ids:info>
+  <ids:specifications>
+    <ids:specification ifcVersion="IFC4" name="REQ1 - Georeferentie met IfcMapConversion">
+      <ids:applicability minOccurs="1" maxOccurs="unbounded">
+        <ids:entity>
+          <ids:name>
+            <ids:simpleValue>IFCMAPCONVERSION</ids:simpleValue>
+          </ids:name>
+        </ids:entity>
+      </ids:applicability>
+      <ids:requirements>
+        <ids:attribute>
+          <ids:name>
+            <ids:simpleValue>TargetCRS</ids:simpleValue>
+          </ids:name>
+        </ids:attribute>
+        <ids:attribute>
+          <ids:name>
+            <ids:simpleValue>Scale</ids:simpleValue>
+          </ids:name>
+        </ids:attribute>
+        <ids:attribute>
+          <ids:name>
+            <ids:simpleValue>XAxisAbscissa</ids:simpleValue>
+          </ids:name>
+        </ids:attribute>
+        <ids:attribute>
+          <ids:name>
+            <ids:simpleValue>Eastings</ids:simpleValue>
+          </ids:name>
+        </ids:attribute>
+        <ids:attribute>
+          <ids:name>
+            <ids:simpleValue>OrthogonalHeight</ids:simpleValue>
+          </ids:name>
+        </ids:attribute>
+        <ids:attribute>
+          <ids:name>
+            <ids:simpleValue>SourceCRS</ids:simpleValue>
+          </ids:name>
+        </ids:attribute>
+        <ids:attribute>
+          <ids:name>
+            <ids:simpleValue>XAxisOrdinate</ids:simpleValue>
+          </ids:name>
+        </ids:attribute>
+        <ids:attribute>
+          <ids:name>
+            <ids:simpleValue>Northings</ids:simpleValue>
+          </ids:name>
+        </ids:attribute>
+      </ids:requirements>
+    </ids:specification>
+    <ids:specification ifcVersion="IFC4" name="REQ2 - TargetCRS voor Nederlandse indiening" instructions="Het attribuut TargetCRS moet verwijzen naar een IfcProjectedCRS met Name attribuut EPSG:7415 (RD+NAP) of EPSG:28992 (RD) én EPSG:5709 (NAP). Deze check valideert de Name van IfcProjectedCRS.">
+      <ids:applicability minOccurs="0" maxOccurs="unbounded">
+        <ids:entity>
+          <ids:name>
+            <ids:simpleValue>IFCPROJECTEDCRS</ids:simpleValue>
+          </ids:name>
+        </ids:entity>
+      </ids:applicability>
+      <ids:requirements>
+        <ids:attribute>
+          <ids:name>
+            <ids:simpleValue>Name</ids:simpleValue>
+          </ids:name>
+          <ids:value>
+            <xs:restriction base="xs:string">
+              <xs:pattern value=".*(EPSG:7415|EPSG:28992|EPSG:5709).*"/>
+            </xs:restriction>
+          </ids:value>
+        </ids:attribute>
+      </ids:requirements>
+    </ids:specification>
+    <ids:specification ifcVersion="IFC4" name="REQ3 - Project met IfcProject">
+      <ids:applicability minOccurs="1" maxOccurs="unbounded">
+        <ids:entity>
+          <ids:name>
+            <ids:simpleValue>IFCPROJECT</ids:simpleValue>
+          </ids:name>
+        </ids:entity>
+      </ids:applicability>
+      <ids:requirements>
+        <ids:attribute>
+          <ids:name>
+            <ids:simpleValue>UnitsInContext</ids:simpleValue>
+          </ids:name>
+        </ids:attribute>
+      </ids:requirements>
+    </ids:specification>
+    <ids:specification ifcVersion="IFC4" name="REQ4 - Bouwwerkperceel met IfcSpatialZone">
+      <ids:applicability minOccurs="1" maxOccurs="unbounded">
+        <ids:entity>
+          <ids:name>
+            <ids:simpleValue>IFCSPATIALZONE</ids:simpleValue>
+          </ids:name>
+        </ids:entity>
+        <ids:attribute>
+          <ids:name>
+            <ids:simpleValue>ObjectType</ids:simpleValue>
+          </ids:name>
+          <ids:value>
+            <xs:restriction base="xs:string">
+              <xs:enumeration value="Bouwwerkperceel"/>
+              <xs:enumeration value="Kadastraal perceel"/>
+            </xs:restriction>
+          </ids:value>
+        </ids:attribute>
+      </ids:applicability>
+      <ids:requirements>
+        <ids:attribute>
+          <ids:name>
+            <ids:simpleValue>Representation</ids:simpleValue>
+          </ids:name>
+        </ids:attribute>
+        <ids:attribute>
+          <ids:name>
+            <ids:simpleValue>ObjectPlacement</ids:simpleValue>
+          </ids:name>
+        </ids:attribute>
+        <ids:attribute>
+          <ids:name>
+            <ids:simpleValue>Description</ids:simpleValue>
+          </ids:name>
+          <ids:value>
+            <ids:simpleValue>TerreinVolume</ids:simpleValue>
+          </ids:value>
+        </ids:attribute>
+        <ids:attribute>
+          <ids:name>
+            <ids:simpleValue>ObjectType</ids:simpleValue>
+          </ids:name>
+        </ids:attribute>
+      </ids:requirements>
+    </ids:specification>
+    <ids:specification ifcVersion="IFC4" name="REQ5 - IfcRelReferencedInSpatialStructure voor meerdere percelen">
+      <ids:applicability minOccurs="0" maxOccurs="unbounded">
+        <ids:entity>
+          <ids:name>
+            <ids:simpleValue>IFCSPATIALZONE</ids:simpleValue>
+          </ids:name>
+        </ids:entity>
+        <ids:attribute>
+          <ids:name>
+            <ids:simpleValue>ObjectType</ids:simpleValue>
+          </ids:name>
+          <ids:value>
+            <xs:restriction base="xs:string">
+              <xs:enumeration value="Bouwwerkperceel"/>
+              <xs:enumeration value="Kadastraal perceel"/>
+            </xs:restriction>
+          </ids:value>
+        </ids:attribute>
+      </ids:applicability>
+      <ids:requirements>
+        <ids:attribute instructions="Gebruik IfcRelReferencedInSpatialStructure om aan te geven welk perceel in een ander perceel zit wanneer meerdere percelen aanwezig zijn">
+          <ids:name>
+            <ids:simpleValue>Name</ids:simpleValue>
+          </ids:name>
+        </ids:attribute>
+      </ids:requirements>
+    </ids:specification>
+    <ids:specification ifcVersion="IFC4" name="REQ6 - Kadastraal Perceel Properties">
+      <ids:applicability minOccurs="1" maxOccurs="unbounded">
+        <ids:entity>
+          <ids:name>
+            <ids:simpleValue>IFCSPATIALZONE</ids:simpleValue>
+          </ids:name>
+        </ids:entity>
+        <ids:attribute>
+          <ids:name>
+            <ids:simpleValue>ObjectType</ids:simpleValue>
+          </ids:name>
+          <ids:value>
+            <ids:simpleValue>Kadastraal perceel</ids:simpleValue>
+          </ids:value>
+        </ids:attribute>
+      </ids:applicability>
+      <ids:requirements>
+        <ids:property>
+          <ids:propertySet>
+            <ids:simpleValue>Pset_LandRegistration</ids:simpleValue>
+          </ids:propertySet>
+          <ids:baseName>
+            <ids:simpleValue>LandID</ids:simpleValue>
+          </ids:baseName>
+        </ids:property>
+        <ids:property>
+          <ids:propertySet>
+            <ids:simpleValue>Pset_LandRegistration</ids:simpleValue>
+          </ids:propertySet>
+          <ids:baseName>
+            <ids:simpleValue>IsPermanentID</ids:simpleValue>
+          </ids:baseName>
+        </ids:property>
+      </ids:requirements>
+    </ids:specification>
+    <ids:specification ifcVersion="IFC4" name="REQ7 - Gebouw met IfcBuilding">
+      <ids:applicability minOccurs="1" maxOccurs="unbounded">
+        <ids:entity>
+          <ids:name>
+            <ids:simpleValue>IFCBUILDING</ids:simpleValue>
+          </ids:name>
+        </ids:entity>
+      </ids:applicability>
+      <ids:requirements>
+        <ids:attribute>
+          <ids:name>
+            <ids:simpleValue>Representation</ids:simpleValue>
+          </ids:name>
+        </ids:attribute>
+        <ids:attribute>
+          <ids:name>
+            <ids:simpleValue>ObjectPlacement</ids:simpleValue>
+          </ids:name>
+        </ids:attribute>
+        <ids:attribute>
+          <ids:name>
+            <ids:simpleValue>Description</ids:simpleValue>
+          </ids:name>
+          <ids:value>
+            <ids:simpleValue>Bruto Inhoud</ids:simpleValue>
+          </ids:value>
+        </ids:attribute>
+        <ids:property>
+          <ids:propertySet>
+            <ids:simpleValue>Pset_BuildingCommon</ids:simpleValue>
+          </ids:propertySet>
+          <ids:baseName>
+            <ids:simpleValue>BuildingID</ids:simpleValue>
+          </ids:baseName>
+        </ids:property>
+        <ids:property>
+          <ids:propertySet>
+            <ids:simpleValue>Pset_BuildingUse</ids:simpleValue>
+          </ids:propertySet>
+          <ids:baseName>
+            <ids:simpleValue>MarketCategory</ids:simpleValue>
+          </ids:baseName>
+          <ids:value>
+            <xs:restriction base="xs:string">
+              <xs:enumeration value="Woongebouw"/>
+              <xs:enumeration value="Kantoorgebouw"/>
+              <xs:enumeration value="Winkelgebouw"/>
+              <xs:enumeration value="Industriegebouw"/>
+              <xs:enumeration value="Logiesgebouw"/>
+              <xs:enumeration value="Gezondheidszorggebouw"/>
+              <xs:enumeration value="Onderwijsgebouw"/>
+              <xs:enumeration value="Sportgebouw"/>
+              <xs:enumeration value="Bijeenkomstgebouw"/>
+              <xs:enumeration value="Celgebouw"/>
+              <xs:enumeration value="Overig gebouw"/>
+            </xs:restriction>
+          </ids:value>
+        </ids:property>
+        <ids:property>
+          <ids:propertySet>
+            <ids:simpleValue>Pset_BuildingCommon</ids:simpleValue>
+          </ids:propertySet>
+          <ids:baseName>
+            <ids:simpleValue>IsPermanentID</ids:simpleValue>
+          </ids:baseName>
+        </ids:property>
+        <ids:property>
+          <ids:propertySet>
+            <ids:simpleValue>Pset_BuildingUse</ids:simpleValue>
+          </ids:propertySet>
+          <ids:baseName>
+            <ids:simpleValue>MarketSubCategory</ids:simpleValue>
+          </ids:baseName>
+        </ids:property>
+      </ids:requirements>
+    </ids:specification>
+    <ids:specification ifcVersion="IFC4" name="REQ8 - Eigendom- en gebruikseenheid (IfcZone)">
+      <ids:applicability minOccurs="1" maxOccurs="unbounded">
+        <ids:entity>
+          <ids:name>
+            <ids:simpleValue>IFCZONE</ids:simpleValue>
+          </ids:name>
+        </ids:entity>
+        <ids:attribute>
+          <ids:name>
+            <ids:simpleValue>ObjectType</ids:simpleValue>
+          </ids:name>
+          <ids:value>
+            <ids:simpleValue>Eigendom- en gebruikseenheid</ids:simpleValue>
+          </ids:value>
+        </ids:attribute>
+      </ids:applicability>
+      <ids:requirements>
+        <ids:attribute>
+          <ids:name>
+            <ids:simpleValue>ObjectType</ids:simpleValue>
+          </ids:name>
+        </ids:attribute>
+        <ids:attribute>
+          <ids:name>
+            <ids:simpleValue>Description</ids:simpleValue>
+          </ids:name>
+          <ids:value>
+            <ids:simpleValue>Bruto Inhoud</ids:simpleValue>
+          </ids:value>
+        </ids:attribute>
+        <ids:attribute>
+          <ids:name>
+            <ids:simpleValue>Name</ids:simpleValue>
+          </ids:name>
+        </ids:attribute>
+      </ids:requirements>
+    </ids:specification>
+    <ids:specification ifcVersion="IFC4" name="REQ9 - Eigendom- en gebruikseenheid (IfcSpatialZone)">
+      <ids:applicability minOccurs="1" maxOccurs="unbounded">
+        <ids:entity>
+          <ids:name>
+            <ids:simpleValue>IFCSPATIALZONE</ids:simpleValue>
+          </ids:name>
+        </ids:entity>
+        <ids:attribute>
+          <ids:name>
+            <ids:simpleValue>ObjectType</ids:simpleValue>
+          </ids:name>
+          <ids:value>
+            <ids:simpleValue>Eigendom- en gebruikseenheid</ids:simpleValue>
+          </ids:value>
+        </ids:attribute>
+      </ids:applicability>
+      <ids:requirements>
+        <ids:attribute>
+          <ids:name>
+            <ids:simpleValue>ObjectPlacement</ids:simpleValue>
+          </ids:name>
+        </ids:attribute>
+        <ids:attribute>
+          <ids:name>
+            <ids:simpleValue>Description</ids:simpleValue>
+          </ids:name>
+          <ids:value>
+            <ids:simpleValue>Bruto Inhoud</ids:simpleValue>
+          </ids:value>
+        </ids:attribute>
+        <ids:attribute>
+          <ids:name>
+            <ids:simpleValue>ObjectType</ids:simpleValue>
+          </ids:name>
+        </ids:attribute>
+        <ids:attribute>
+          <ids:name>
+            <ids:simpleValue>Representation</ids:simpleValue>
+          </ids:name>
+        </ids:attribute>
+        <ids:attribute>
+          <ids:name>
+            <ids:simpleValue>Name</ids:simpleValue>
+          </ids:name>
+        </ids:attribute>
+      </ids:requirements>
+    </ids:specification>
+    <ids:specification ifcVersion="IFC4" name="REQ10 - Eigendom- en gebruikseenheid (IfcSpace)">
+      <ids:applicability minOccurs="1" maxOccurs="unbounded">
+        <ids:entity>
+          <ids:name>
+            <ids:simpleValue>IFCSPACE</ids:simpleValue>
+          </ids:name>
+        </ids:entity>
+        <ids:attribute>
+          <ids:name>
+            <ids:simpleValue>ObjectType</ids:simpleValue>
+          </ids:name>
+          <ids:value>
+            <ids:simpleValue>Eigendom- en gebruikseenheid</ids:simpleValue>
+          </ids:value>
+        </ids:attribute>
+      </ids:applicability>
+      <ids:requirements>
+        <ids:attribute>
+          <ids:name>
+            <ids:simpleValue>ObjectPlacement</ids:simpleValue>
+          </ids:name>
+        </ids:attribute>
+        <ids:attribute>
+          <ids:name>
+            <ids:simpleValue>Description</ids:simpleValue>
+          </ids:name>
+          <ids:value>
+            <ids:simpleValue>Bruto Inhoud</ids:simpleValue>
+          </ids:value>
+        </ids:attribute>
+        <ids:attribute>
+          <ids:name>
+            <ids:simpleValue>ObjectType</ids:simpleValue>
+          </ids:name>
+        </ids:attribute>
+        <ids:attribute>
+          <ids:name>
+            <ids:simpleValue>Representation</ids:simpleValue>
+          </ids:name>
+        </ids:attribute>
+      </ids:requirements>
+    </ids:specification>
+    <ids:specification ifcVersion="IFC4" name="REQ11 - Verdieping met IfcBuildingStorey">
+      <ids:applicability minOccurs="1" maxOccurs="unbounded">
+        <ids:entity>
+          <ids:name>
+            <ids:simpleValue>IFCBUILDINGSTOREY</ids:simpleValue>
+          </ids:name>
+        </ids:entity>
+      </ids:applicability>
+      <ids:requirements>
+        <ids:attribute>
+          <ids:name>
+            <ids:simpleValue>ObjectPlacement</ids:simpleValue>
+          </ids:name>
+        </ids:attribute>
+        <ids:attribute>
+          <ids:name>
+            <ids:simpleValue>Name</ids:simpleValue>
+          </ids:name>
+        </ids:attribute>
+        <ids:attribute>
+          <ids:name>
+            <ids:simpleValue>Description</ids:simpleValue>
+          </ids:name>
+          <ids:value>
+            <ids:simpleValue>Bruto Inhoud</ids:simpleValue>
+          </ids:value>
+        </ids:attribute>
+        <ids:attribute>
+          <ids:name>
+            <ids:simpleValue>Representation</ids:simpleValue>
+          </ids:name>
+        </ids:attribute>
+      </ids:requirements>
+    </ids:specification>
+    <ids:specification ifcVersion="IFC4" name="REQ12 - Gebruiksfunctie (IfcZone)">
+      <ids:applicability minOccurs="1" maxOccurs="unbounded">
+        <ids:entity>
+          <ids:name>
+            <ids:simpleValue>IFCZONE</ids:simpleValue>
+          </ids:name>
+        </ids:entity>
+        <ids:attribute>
+          <ids:name>
+            <ids:simpleValue>ObjectType</ids:simpleValue>
+          </ids:name>
+          <ids:value>
+            <ids:simpleValue>Gebruiksfunctie</ids:simpleValue>
+          </ids:value>
+        </ids:attribute>
+      </ids:applicability>
+      <ids:requirements>
+        <ids:attribute>
+          <ids:name>
+            <ids:simpleValue>Description</ids:simpleValue>
+          </ids:name>
+          <ids:value>
+            <ids:simpleValue>Gebruiksinhoud</ids:simpleValue>
+          </ids:value>
+        </ids:attribute>
+        <ids:attribute>
+          <ids:name>
+            <ids:simpleValue>Name</ids:simpleValue>
+          </ids:name>
+          <ids:value>
+            <xs:restriction base="xs:string">
+              <xs:enumeration value="Woonfunctie"/>
+              <xs:enumeration value="Bijeenkomstfunctie"/>
+              <xs:enumeration value="Celfunctie"/>
+              <xs:enumeration value="Gezondheidszorgfunctie"/>
+              <xs:enumeration value="Industriefunctie"/>
+              <xs:enumeration value="Kantoorfunctie"/>
+              <xs:enumeration value="Logiesfunctie"/>
+              <xs:enumeration value="Onderwijsfunctie"/>
+              <xs:enumeration value="Sportfunctie"/>
+              <xs:enumeration value="Winkelfunctie"/>
+              <xs:enumeration value="Overige gebruiksfunctie"/>
+              <xs:enumeration value="Bouwwerk geen gebouw zijnde"/>
+            </xs:restriction>
+          </ids:value>
+        </ids:attribute>
+      </ids:requirements>
+    </ids:specification>
+    <ids:specification ifcVersion="IFC4" name="REQ12 - Gebruiksfunctie (IfcSpatialZone)">
+      <ids:applicability minOccurs="1" maxOccurs="unbounded">
+        <ids:entity>
+          <ids:name>
+            <ids:simpleValue>IFCSPATIALZONE</ids:simpleValue>
+          </ids:name>
+        </ids:entity>
+        <ids:attribute>
+          <ids:name>
+            <ids:simpleValue>ObjectType</ids:simpleValue>
+          </ids:name>
+          <ids:value>
+            <ids:simpleValue>Gebruiksfunctie</ids:simpleValue>
+          </ids:value>
+        </ids:attribute>
+      </ids:applicability>
+      <ids:requirements>
+        <ids:attribute>
+          <ids:name>
+            <ids:simpleValue>Name</ids:simpleValue>
+          </ids:name>
+          <ids:value>
+            <xs:restriction base="xs:string">
+              <xs:enumeration value="Woonfunctie"/>
+              <xs:enumeration value="Bijeenkomstfunctie"/>
+              <xs:enumeration value="Celfunctie"/>
+              <xs:enumeration value="Gezondheidszorgfunctie"/>
+              <xs:enumeration value="Industriefunctie"/>
+              <xs:enumeration value="Kantoorfunctie"/>
+              <xs:enumeration value="Logiesfunctie"/>
+              <xs:enumeration value="Onderwijsfunctie"/>
+              <xs:enumeration value="Sportfunctie"/>
+              <xs:enumeration value="Winkelfunctie"/>
+              <xs:enumeration value="Overige gebruiksfunctie"/>
+              <xs:enumeration value="Bouwwerk geen gebouw zijnde"/>
+            </xs:restriction>
+          </ids:value>
+        </ids:attribute>
+        <ids:attribute>
+          <ids:name>
+            <ids:simpleValue>Description</ids:simpleValue>
+          </ids:name>
+          <ids:value>
+            <ids:simpleValue>Gebruiksinhoud</ids:simpleValue>
+          </ids:value>
+        </ids:attribute>
+      </ids:requirements>
+    </ids:specification>
+    <ids:specification ifcVersion="IFC4" name="REQ12 - Gebruiksfunctie (IfcSpace)">
+      <ids:applicability minOccurs="1" maxOccurs="unbounded">
+        <ids:entity>
+          <ids:name>
+            <ids:simpleValue>IFCSPACE</ids:simpleValue>
+          </ids:name>
+        </ids:entity>
+        <ids:attribute>
+          <ids:name>
+            <ids:simpleValue>ObjectType</ids:simpleValue>
+          </ids:name>
+          <ids:value>
+            <ids:simpleValue>Gebruiksfunctie</ids:simpleValue>
+          </ids:value>
+        </ids:attribute>
+      </ids:applicability>
+      <ids:requirements>
+        <ids:attribute>
+          <ids:name>
+            <ids:simpleValue>Description</ids:simpleValue>
+          </ids:name>
+          <ids:value>
+            <ids:simpleValue>Gebruiksinhoud</ids:simpleValue>
+          </ids:value>
+        </ids:attribute>
+        <ids:attribute>
+          <ids:name>
+            <ids:simpleValue>Name</ids:simpleValue>
+          </ids:name>
+          <ids:value>
+            <xs:restriction base="xs:string">
+              <xs:enumeration value="Woonfunctie"/>
+              <xs:enumeration value="Bijeenkomstfunctie"/>
+              <xs:enumeration value="Celfunctie"/>
+              <xs:enumeration value="Gezondheidszorgfunctie"/>
+              <xs:enumeration value="Industriefunctie"/>
+              <xs:enumeration value="Kantoorfunctie"/>
+              <xs:enumeration value="Logiesfunctie"/>
+              <xs:enumeration value="Onderwijsfunctie"/>
+              <xs:enumeration value="Sportfunctie"/>
+              <xs:enumeration value="Winkelfunctie"/>
+              <xs:enumeration value="Overige gebruiksfunctie"/>
+              <xs:enumeration value="Bouwwerk geen gebouw zijnde"/>
+            </xs:restriction>
+          </ids:value>
+        </ids:attribute>
+      </ids:requirements>
+    </ids:specification>
+    <ids:specification ifcVersion="IFC4" name="REQ13 - OccupancyType SBI-code voor niet-Woonfunctie" instructions="Bij een gebruiksfunctie anders dan Woonfunctie dient de property OccupancyType ingevuld te zijn met een SBI-code">
+      <ids:applicability minOccurs="0" maxOccurs="unbounded">
+        <ids:entity>
+          <ids:name>
+            <xs:restriction base="xs:string">
+              <xs:enumeration value="IFCZONE"/>
+              <xs:enumeration value="IFCSPATIALZONE"/>
+              <xs:enumeration value="IFCSPACE"/>
+            </xs:restriction>
+          </ids:name>
+        </ids:entity>
+        <ids:attribute>
+          <ids:name>
+            <ids:simpleValue>ObjectType</ids:simpleValue>
+          </ids:name>
+          <ids:value>
+            <ids:simpleValue>Gebruiksfunctie</ids:simpleValue>
+          </ids:value>
+        </ids:attribute>
+        <ids:attribute>
+          <ids:name>
+            <ids:simpleValue>Name</ids:simpleValue>
+          </ids:name>
+          <ids:value>
+            <xs:restriction base="xs:string">
+              <xs:enumeration value="Bijeenkomstfunctie"/>
+              <xs:enumeration value="Celfunctie"/>
+              <xs:enumeration value="Gezondheidszorgfunctie"/>
+              <xs:enumeration value="Industriefunctie"/>
+              <xs:enumeration value="Kantoorfunctie"/>
+              <xs:enumeration value="Logiesfunctie"/>
+              <xs:enumeration value="Onderwijsfunctie"/>
+              <xs:enumeration value="Sportfunctie"/>
+              <xs:enumeration value="Winkelfunctie"/>
+              <xs:enumeration value="Overige gebruiksfunctie"/>
+              <xs:enumeration value="Bouwwerk geen gebouw zijnde"/>
+            </xs:restriction>
+          </ids:value>
+        </ids:attribute>
+      </ids:applicability>
+      <ids:requirements>
+        <ids:property>
+          <ids:propertySet>
+            <ids:simpleValue>Pset_SpaceOccupancyRequirements</ids:simpleValue>
+          </ids:propertySet>
+          <ids:baseName>
+            <ids:simpleValue>OccupancyType</ids:simpleValue>
+          </ids:baseName>
+        </ids:property>
+      </ids:requirements>
+    </ids:specification>
+    <ids:specification ifcVersion="IFC4" name="REQ14 - Nevengebruiksfunctie">
+      <ids:applicability minOccurs="0" maxOccurs="unbounded">
+        <ids:entity>
+          <ids:name>
+            <xs:restriction base="xs:string">
+              <xs:enumeration value="IFCZONE"/>
+              <xs:enumeration value="IFCSPATIALZONE"/>
+              <xs:enumeration value="IFCSPACE"/>
+            </xs:restriction>
+          </ids:name>
+        </ids:entity>
+        <ids:attribute>
+          <ids:name>
+            <ids:simpleValue>ObjectType</ids:simpleValue>
+          </ids:name>
+          <ids:value>
+            <ids:simpleValue>Nevengebruiksfunctie</ids:simpleValue>
+          </ids:value>
+        </ids:attribute>
+      </ids:applicability>
+      <ids:requirements>
+        <ids:attribute>
+          <ids:name>
+            <ids:simpleValue>Name</ids:simpleValue>
+          </ids:name>
+          <ids:value>
+            <xs:restriction base="xs:string">
+              <xs:enumeration value="Woonfunctie"/>
+              <xs:enumeration value="Bijeenkomstfunctie"/>
+              <xs:enumeration value="Celfunctie"/>
+              <xs:enumeration value="Gezondheidszorgfunctie"/>
+              <xs:enumeration value="Industriefunctie"/>
+              <xs:enumeration value="Kantoorfunctie"/>
+              <xs:enumeration value="Logiesfunctie"/>
+              <xs:enumeration value="Onderwijsfunctie"/>
+              <xs:enumeration value="Sportfunctie"/>
+              <xs:enumeration value="Winkelfunctie"/>
+              <xs:enumeration value="Overige gebruiksfunctie"/>
+              <xs:enumeration value="Bouwwerk geen gebouw zijnde"/>
+            </xs:restriction>
+          </ids:value>
+        </ids:attribute>
+        <ids:attribute>
+          <ids:name>
+            <ids:simpleValue>ObjectType</ids:simpleValue>
+          </ids:name>
+        </ids:attribute>
+        <ids:attribute>
+          <ids:name>
+            <ids:simpleValue>Description</ids:simpleValue>
+          </ids:name>
+          <ids:value>
+            <ids:simpleValue>Gebruiksinhoud</ids:simpleValue>
+          </ids:value>
+        </ids:attribute>
+      </ids:requirements>
+    </ids:specification>
+    <ids:specification ifcVersion="IFC4" name="REQ15 - Functie-, verblijfs-, gebruiks-, bed- of restgebied">
+      <ids:applicability minOccurs="0" maxOccurs="unbounded">
+        <ids:entity>
+          <ids:name>
+            <xs:restriction base="xs:string">
+              <xs:enumeration value="IFCZONE"/>
+              <xs:enumeration value="IFCSPATIALZONE"/>
+              <xs:enumeration value="IFCSPACE"/>
+            </xs:restriction>
+          </ids:name>
+        </ids:entity>
+        <ids:attribute>
+          <ids:name>
+            <ids:simpleValue>ObjectType</ids:simpleValue>
+          </ids:name>
+          <ids:value>
+            <xs:restriction base="xs:string">
+              <xs:enumeration value="Functiegebied"/>
+              <xs:enumeration value="Verblijfsgebied"/>
+              <xs:enumeration value="Gebruiksgebied"/>
+              <xs:enumeration value="Bedgebied"/>
+              <xs:enumeration value="Restgebied"/>
+            </xs:restriction>
+          </ids:value>
+        </ids:attribute>
+      </ids:applicability>
+      <ids:requirements>
+        <ids:attribute>
+          <ids:name>
+            <ids:simpleValue>Description</ids:simpleValue>
+          </ids:name>
+          <ids:value>
+            <ids:simpleValue>Gebruiksinhoud</ids:simpleValue>
+          </ids:value>
+        </ids:attribute>
+        <ids:attribute>
+          <ids:name>
+            <ids:simpleValue>Name</ids:simpleValue>
+          </ids:name>
+        </ids:attribute>
+        <ids:attribute>
+          <ids:name>
+            <ids:simpleValue>ObjectType</ids:simpleValue>
+          </ids:name>
+        </ids:attribute>
+      </ids:requirements>
+    </ids:specification>
+    <ids:specification ifcVersion="IFC4" name="REQ16 - Functie-, verblijfs-, bed- of restruimte">
+      <ids:applicability minOccurs="0" maxOccurs="unbounded">
+        <ids:entity>
+          <ids:name>
+            <xs:restriction base="xs:string">
+              <xs:enumeration value="IFCZONE"/>
+              <xs:enumeration value="IFCSPACE"/>
+            </xs:restriction>
+          </ids:name>
+        </ids:entity>
+        <ids:attribute>
+          <ids:name>
+            <ids:simpleValue>ObjectType</ids:simpleValue>
+          </ids:name>
+          <ids:value>
+            <xs:restriction base="xs:string">
+              <xs:enumeration value="Functieruimte"/>
+              <xs:enumeration value="Verblijfsruimte"/>
+              <xs:enumeration value="Bedruimte"/>
+              <xs:enumeration value="Restruimte"/>
+              <xs:enumeration value="Badruimte"/>
+              <xs:enumeration value="Toiletruimte"/>
+              <xs:enumeration value="Technische ruimte"/>
+              <xs:enumeration value="Verkeersruimte"/>
+            </xs:restriction>
+          </ids:value>
+        </ids:attribute>
+      </ids:applicability>
+      <ids:requirements>
+        <ids:attribute>
+          <ids:name>
+            <ids:simpleValue>Description</ids:simpleValue>
+          </ids:name>
+          <ids:value>
+            <xs:restriction base="xs:string">
+              <xs:enumeration value="Netto Inhoud"/>
+              <xs:enumeration value="Gebruiksinhoud"/>
+            </xs:restriction>
+          </ids:value>
+        </ids:attribute>
+        <ids:attribute>
+          <ids:name>
+            <ids:simpleValue>Name</ids:simpleValue>
+          </ids:name>
+        </ids:attribute>
+        <ids:attribute>
+          <ids:name>
+            <ids:simpleValue>ObjectType</ids:simpleValue>
+          </ids:name>
+        </ids:attribute>
+      </ids:requirements>
+    </ids:specification>
+    <ids:specification ifcVersion="IFC4" name="REQ17 - Gemeenschappelijke ruimte">
+      <ids:applicability minOccurs="0" maxOccurs="unbounded">
+        <ids:entity>
+          <ids:name>
+            <xs:restriction base="xs:string">
+              <xs:enumeration value="IFCZONE"/>
+              <xs:enumeration value="IFCSPATIALZONE"/>
+              <xs:enumeration value="IFCSPACE"/>
+            </xs:restriction>
+          </ids:name>
+        </ids:entity>
+        <ids:property>
+          <ids:propertySet>
+            <ids:simpleValue>BBL_Ruimte</ids:simpleValue>
+          </ids:propertySet>
+          <ids:baseName>
+            <ids:simpleValue>IsGemeenschappelijkeRuimte</ids:simpleValue>
+          </ids:baseName>
+          <ids:value>
+            <ids:simpleValue>TRUE</ids:simpleValue>
+          </ids:value>
+        </ids:property>
+      </ids:applicability>
+      <ids:requirements>
+        <ids:property>
+          <ids:propertySet>
+            <ids:simpleValue>BBL_Ruimte</ids:simpleValue>
+          </ids:propertySet>
+          <ids:baseName>
+            <ids:simpleValue>EigenaarsDeel</ids:simpleValue>
+          </ids:baseName>
+        </ids:property>
+        <ids:property>
+          <ids:propertySet>
+            <ids:simpleValue>BBL_Ruimte</ids:simpleValue>
+          </ids:propertySet>
+          <ids:baseName>
+            <ids:simpleValue>IsGemeenschappelijkeRuimte</ids:simpleValue>
+          </ids:baseName>
+          <ids:value>
+            <ids:simpleValue>TRUE</ids:simpleValue>
+          </ids:value>
+        </ids:property>
+      </ids:requirements>
+    </ids:specification>
+    <ids:specification ifcVersion="IFC4" name="REQ18 - Gezamenlijke ruimte">
+      <ids:applicability minOccurs="0" maxOccurs="unbounded">
+        <ids:entity>
+          <ids:name>
+            <xs:restriction base="xs:string">
+              <xs:enumeration value="IFCZONE"/>
+              <xs:enumeration value="IFCSPATIALZONE"/>
+              <xs:enumeration value="IFCSPACE"/>
+            </xs:restriction>
+          </ids:name>
+        </ids:entity>
+        <ids:attribute>
+          <ids:name>
+            <ids:simpleValue>LongName</ids:simpleValue>
+          </ids:name>
+          <ids:value>
+            <ids:simpleValue>Gezamenlijk</ids:simpleValue>
+          </ids:value>
+        </ids:attribute>
+      </ids:applicability>
+      <ids:requirements>
+        <ids:attribute>
+          <ids:name>
+            <ids:simpleValue>Description</ids:simpleValue>
+          </ids:name>
+        </ids:attribute>
+        <ids:attribute>
+          <ids:name>
+            <ids:simpleValue>LongName</ids:simpleValue>
+          </ids:name>
+          <ids:value>
+            <xs:restriction base="xs:string">
+              <xs:enumeration value="Gezamenlijk"/>
+              <xs:enumeration value="Niet-gezamenlijk"/>
+            </xs:restriction>
+          </ids:value>
+        </ids:attribute>
+        <ids:attribute>
+          <ids:name>
+            <ids:simpleValue>ObjectType</ids:simpleValue>
+          </ids:name>
+        </ids:attribute>
+      </ids:requirements>
+    </ids:specification>
+    <ids:specification ifcVersion="IFC4" name="REQ19 - Buitengebied">
+      <ids:applicability minOccurs="0" maxOccurs="unbounded">
+        <ids:entity>
+          <ids:name>
+            <xs:restriction base="xs:string">
+              <xs:enumeration value="IFCEXTERNALSPATIALELEMENT"/>
+              <xs:enumeration value="IFCZONE"/>
+              <xs:enumeration value="IFCSPATIALZONE"/>
+              <xs:enumeration value="IFCSPACE"/>
+            </xs:restriction>
+          </ids:name>
+        </ids:entity>
+        <ids:attribute>
+          <ids:name>
+            <ids:simpleValue>ObjectType</ids:simpleValue>
+          </ids:name>
+          <ids:value>
+            <xs:restriction base="xs:string">
+              <xs:enumeration value="Buitengebied"/>
+              <xs:enumeration value="Onbebouwd terrein"/>
+              <xs:enumeration value="Overbouwd terrein"/>
+              <xs:enumeration value="Onderbouwd terrein"/>
+            </xs:restriction>
+          </ids:value>
+        </ids:attribute>
+      </ids:applicability>
+      <ids:requirements>
+        <ids:attribute>
+          <ids:name>
+            <ids:simpleValue>Description</ids:simpleValue>
+          </ids:name>
+          <ids:value>
+            <xs:restriction base="xs:string">
+              <xs:enumeration value="TerreinVolume"/>
+              <xs:enumeration value="Onbebouwd TerreinVolume"/>
+              <xs:enumeration value="Overbouwd TerreinVolume"/>
+              <xs:enumeration value="Onderbouwd TerreinVolume"/>
+            </xs:restriction>
+          </ids:value>
+        </ids:attribute>
+        <ids:attribute>
+          <ids:name>
+            <ids:simpleValue>ObjectType</ids:simpleValue>
+          </ids:name>
+        </ids:attribute>
+      </ids:requirements>
+    </ids:specification>
+    <ids:specification ifcVersion="IFC4" name="REQ20 - Brandcompartiment">
+      <ids:applicability minOccurs="0" maxOccurs="unbounded">
+        <ids:entity>
+          <ids:name>
+            <xs:restriction base="xs:string">
+              <xs:enumeration value="IFCZONE"/>
+              <xs:enumeration value="IFCSPATIALZONE"/>
+            </xs:restriction>
+          </ids:name>
+        </ids:entity>
+        <ids:attribute>
+          <ids:name>
+            <ids:simpleValue>ObjectType</ids:simpleValue>
+          </ids:name>
+          <ids:value>
+            <xs:restriction base="xs:string">
+              <xs:enumeration value="Brandcompartiment"/>
+              <xs:enumeration value="Brandsubcompartiment"/>
+              <xs:enumeration value="Vluchtroute"/>
+            </xs:restriction>
+          </ids:value>
+        </ids:attribute>
+      </ids:applicability>
+      <ids:requirements>
+        <ids:attribute>
+          <ids:name>
+            <ids:simpleValue>Description</ids:simpleValue>
+          </ids:name>
+          <ids:value>
+            <ids:simpleValue>Bruto Inhoud</ids:simpleValue>
+          </ids:value>
+        </ids:attribute>
+        <ids:attribute>
+          <ids:name>
+            <ids:simpleValue>ObjectType</ids:simpleValue>
+          </ids:name>
+        </ids:attribute>
+        <ids:property>
+          <ids:propertySet>
+            <ids:simpleValue>Pset_SpaceFireSafetyRequirements</ids:simpleValue>
+          </ids:propertySet>
+          <ids:baseName>
+            <ids:simpleValue>FireRiskFactor</ids:simpleValue>
+          </ids:baseName>
+        </ids:property>
+      </ids:requirements>
+    </ids:specification>
+    <ids:specification ifcVersion="IFC4" name="REQ21 - Tarraruimte">
+      <ids:applicability minOccurs="0" maxOccurs="unbounded">
+        <ids:entity>
+          <ids:name>
+            <ids:simpleValue>IFCSPATIALZONE</ids:simpleValue>
+          </ids:name>
+        </ids:entity>
+        <ids:attribute>
+          <ids:name>
+            <ids:simpleValue>ObjectType</ids:simpleValue>
+          </ids:name>
+          <ids:value>
+            <ids:simpleValue>Tarraruimte</ids:simpleValue>
+          </ids:value>
+        </ids:attribute>
+      </ids:applicability>
+      <ids:requirements>
+        <ids:attribute>
+          <ids:name>
+            <ids:simpleValue>Representation</ids:simpleValue>
+          </ids:name>
+        </ids:attribute>
+        <ids:attribute>
+          <ids:name>
+            <ids:simpleValue>ObjectType</ids:simpleValue>
+          </ids:name>
+        </ids:attribute>
+        <ids:attribute>
+          <ids:name>
+            <ids:simpleValue>ObjectPlacement</ids:simpleValue>
+          </ids:name>
+        </ids:attribute>
+        <ids:attribute>
+          <ids:name>
+            <ids:simpleValue>Description</ids:simpleValue>
+          </ids:name>
+          <ids:value>
+            <ids:simpleValue>Tarra Inhoud</ids:simpleValue>
+          </ids:value>
+        </ids:attribute>
+      </ids:requirements>
+    </ids:specification>
+    <ids:specification ifcVersion="IFC4" name="REQ22 - Fysieke elementen - Dragende constructie">
+      <ids:applicability minOccurs="1" maxOccurs="unbounded">
+        <ids:entity>
+          <ids:name>
+            <xs:restriction base="xs:string">
+              <xs:enumeration value="IFCWALL"/>
+              <xs:enumeration value="IFCCOLUMN"/>
+              <xs:enumeration value="IFCCURTAINWALL"/>
+              <xs:enumeration value="IFCSLAB"/>
+              <xs:enumeration value="IFCMEMBER"/>
+            </xs:restriction>
+          </ids:name>
+        </ids:entity>
+      </ids:applicability>
+      <ids:requirements>
+        <ids:attribute>
+          <ids:name>
+            <ids:simpleValue>Representation</ids:simpleValue>
+          </ids:name>
+        </ids:attribute>
+        <ids:attribute>
+          <ids:name>
+            <ids:simpleValue>ObjectPlacement</ids:simpleValue>
+          </ids:name>
+        </ids:attribute>
+        <ids:property>
+          <ids:propertySet>
+            <xs:restriction base="xs:string">
+              <xs:enumeration value="Pset_WallCommon"/>
+              <xs:enumeration value="Pset_ColumnCommon"/>
+              <xs:enumeration value="Pset_CurtainWallCommon"/>
+              <xs:enumeration value="Pset_SlabCommon"/>
+              <xs:enumeration value="Pset_MemberCommon"/>
+            </xs:restriction>
+          </ids:propertySet>
+          <ids:baseName>
+            <ids:simpleValue>LoadBearing</ids:simpleValue>
+          </ids:baseName>
+          <ids:value>
+            <ids:simpleValue>TRUE</ids:simpleValue>
+          </ids:value>
+        </ids:property>
+      </ids:requirements>
+    </ids:specification>
+    <ids:specification ifcVersion="IFC4" name="REQ23 - Fysieke elementen - IsExternal">
+      <ids:applicability minOccurs="1" maxOccurs="unbounded">
+        <ids:entity>
+          <ids:name>
+            <xs:restriction base="xs:string">
+              <xs:enumeration value="IFCWALL"/>
+              <xs:enumeration value="IFCCURTAINWALL"/>
+              <xs:enumeration value="IFCSLAB"/>
+              <xs:enumeration value="IFCROOF"/>
+              <xs:enumeration value="IFCDOOR"/>
+              <xs:enumeration value="IFCWINDOW"/>
+            </xs:restriction>
+          </ids:name>
+        </ids:entity>
+      </ids:applicability>
+      <ids:requirements>
+        <ids:attribute>
+          <ids:name>
+            <ids:simpleValue>Representation</ids:simpleValue>
+          </ids:name>
+        </ids:attribute>
+        <ids:attribute>
+          <ids:name>
+            <ids:simpleValue>ObjectPlacement</ids:simpleValue>
+          </ids:name>
+        </ids:attribute>
+        <ids:property>
+          <ids:propertySet>
+            <xs:restriction base="xs:string">
+              <xs:enumeration value="Pset_WallCommon"/>
+              <xs:enumeration value="Pset_CurtainWallCommon"/>
+              <xs:enumeration value="Pset_SlabCommon"/>
+              <xs:enumeration value="Pset_RoofCommon"/>
+              <xs:enumeration value="Pset_DoorCommon"/>
+              <xs:enumeration value="Pset_WindowCommon"/>
+            </xs:restriction>
+          </ids:propertySet>
+          <ids:baseName>
+            <ids:simpleValue>IsExternal</ids:simpleValue>
+          </ids:baseName>
+        </ids:property>
+      </ids:requirements>
+    </ids:specification>
+  </ids:specifications>
+</ids:ids>
